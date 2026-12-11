@@ -1,7 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>B2 Wortschatz</title>
-<meta name="claude:search" content="Vokabeltrainer für Deutsch auf dem Niveau B2 mit arabischen Übersetzungen. Man lernt Wörter mit Karteikarten, macht ein Quiz mit Mehrfachauswahl und durchsucht ein Wörterbuch mit Beispielsätzen. Dunkles Blau mit Korallenrot, Artikel farbig markiert. Ähnlich wie Anki oder Quizlet, auf dem Handy nutzbar.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap">
 <style>
 /* Layout: eine schmale Spalte (max 640px). Dunkelblaues Banner mit großem B2, darunter Tabs und die aktive Ansicht. */
@@ -181,14 +183,21 @@ button.card { text-align: center; }
 .detail .catlabel { display: block; margin-top: 6px; }
 .empty { text-align: center; color: var(--muted); padding: 28px 12px; }
 
+
+/* Fußzeile */
+.credit { text-align: center; color: var(--muted); font-size: 14px; padding-top: 8px; display: flex; flex-direction: column; gap: 2px; }
+.credit b { color: var(--ink); font-family: var(--f-display); font-weight: 600; }
+.credit .ar { font-size: 15px; }
+
 @media (max-width: 420px) {
   .glyph { font-size: 60px; }
   .big, .big.ar { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .meter-bar i { transition: none; } }
+html{color-scheme:light}body{margin:0}
 </style>
-
-<div class="app">
+</head>
+<body><div class="app">
   <header class="top">
     <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="brand">Wortschatz<small>Deutsch · عربي</small></div>
@@ -217,6 +226,11 @@ button.card { text-align: center; }
   </nav>
 
   <main id="view" class="view"></main>
+
+  <footer class="credit">
+    <span>Erstellt von <b>Marwa</b></span>
+    <span class="ar" lang="ar">صنعته مروة</span>
+  </footer>
 </div>
 
 <script>
@@ -631,5 +645,5 @@ view.addEventListener("click", e => {
 buildDeck();
 render();
 </script>
-
-</body></html>
+</body>
+</html>
