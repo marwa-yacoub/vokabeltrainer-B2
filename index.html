@@ -1,0 +1,635 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>B2 Wortschatz</title>
+<meta name="claude:search" content="Vokabeltrainer für Deutsch auf dem Niveau B2 mit arabischen Übersetzungen. Man lernt Wörter mit Karteikarten, macht ein Quiz mit Mehrfachauswahl und durchsucht ein Wörterbuch mit Beispielsätzen. Dunkles Blau mit Korallenrot, Artikel farbig markiert. Ähnlich wie Anki oder Quizlet, auf dem Handy nutzbar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap">
+<style>
+/* Layout: eine schmale Spalte (max 640px). Dunkelblaues Banner mit großem B2, darunter Tabs und die aktive Ansicht. */
+:root {
+  --bg: #EEF3F8;
+  --surface: #FFFFFF;
+  --surface2: #F4F7FB;
+  --ink: #0E1B2C;
+  --muted: #55657A;
+  --line: #D3DEEA;
+  --accent: #D93A1F;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #FCE8E3;
+  --banner-bg: #0E1B2C;
+  --banner-ink: #FFFFFF;
+  --banner-muted: #A9B8CC;
+  --banner-line: #27405F;
+  --glyph: #FF7A5C;
+  --der: #2457D6;
+  --die: #D93A1F;
+  --das: #0C7F65;
+  --ok: #0C7F65;
+  --ok-soft: #DDF3EC;
+  --bad: #C42F2F;
+  --bad-soft: #FBE4E4;
+  --shadow: 0 1px 2px rgba(14,27,44,.06), 0 10px 28px rgba(14,27,44,.07);
+  --f-display: "Outfit", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, sans-serif;
+  --f-ar: "Cairo", "Segoe UI", Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09131F;
+    --surface: #12233A;
+    --surface2: #0F1D31;
+    --ink: #EAF1FA;
+    --muted: #9AAAC0;
+    --line: #223552;
+    --accent: #FF7059;
+    --accent-ink: #2A0D07;
+    --accent-soft: #3A1E1D;
+    --banner-bg: #16304F;
+    --banner-line: #2F4D72;
+    --glyph: #FF8A70;
+    --der: #7FA8FF;
+    --die: #FF7F69;
+    --das: #3DDBB0;
+    --ok: #3DDBB0;
+    --ok-soft: #123A35;
+    --bad: #FF7A7A;
+    --bad-soft: #3D1D24;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.28);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #09131F;
+  --surface: #12233A;
+  --surface2: #0F1D31;
+  --ink: #EAF1FA;
+  --muted: #9AAAC0;
+  --line: #223552;
+  --accent: #FF7059;
+  --accent-ink: #2A0D07;
+  --accent-soft: #3A1E1D;
+  --banner-bg: #16304F;
+  --banner-line: #2F4D72;
+  --glyph: #FF8A70;
+  --der: #7FA8FF;
+  --die: #FF7F69;
+  --das: #3DDBB0;
+  --ok: #3DDBB0;
+  --ok-soft: #123A35;
+  --bad: #FF7A7A;
+  --bad-soft: #3D1D24;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.28);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-block: 16px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.app { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ar { font-family: var(--f-ar); direction: rtl; unicode-bidi: isolate; }
+
+/* Kopf */
+.top { display: flex; align-items: center; gap: 10px; }
+.flag { width: 26px; height: 18px; border-radius: 3px; border: 1px solid var(--line); overflow: hidden; display: grid; grid-template-rows: 1fr 1fr 1fr; flex: none; }
+.flag i:nth-child(odd) { background: #E5202C; }
+.flag i:nth-child(even) { background: #fff; }
+.brand { font-family: var(--f-display); font-weight: 700; font-size: 18px; letter-spacing: .01em; }
+.brand small { font-family: var(--f-body); font-weight: 500; color: var(--muted); font-size: 13px; margin-left: 6px; }
+
+/* Banner */
+.banner { background: var(--banner-bg); color: var(--banner-ink); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.banner-main { display: flex; align-items: center; gap: 18px; }
+.glyph { font-family: var(--f-display); font-weight: 800; font-size: 72px; line-height: .9; color: var(--glyph); letter-spacing: -.03em; flex: none; }
+.banner h1 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 20px; line-height: 1.2; text-wrap: balance; }
+.banner p { margin: 4px 0 0; color: var(--banner-muted); font-size: 14px; }
+.banner p.ar { font-size: 15px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--banner-line); padding-top: 14px; }
+.stat b { display: block; font-family: var(--f-display); font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--banner-muted); font-size: 12px; }
+
+/* Tabs */
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 6px; }
+.tab { border: 0; background: transparent; border-radius: 11px; padding: 9px 4px; display: flex; flex-direction: column; align-items: center; line-height: 1.2; min-width: 0; }
+.tab b { font-family: var(--f-display); font-weight: 600; font-size: 15px; }
+.tab span { font-family: var(--f-ar); font-size: 12px; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.tab[aria-selected="true"] span { color: var(--accent-ink); opacity: .85; }
+
+/* Chips */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: 14px; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+.view { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.meter { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meter-bar { flex: 1; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.meter-bar i { display: block; height: 100%; background: var(--das); border-radius: 99px; transition: width .3s; }
+
+/* Karte */
+.card { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 28px 20px; min-height: 270px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; text-align: center; }
+button.card { text-align: center; }
+.big { font-family: var(--f-display); font-weight: 700; font-size: 34px; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+.big.ar { font-family: var(--f-ar); font-weight: 700; font-size: 34px; line-height: 1.4; }
+.mid { font-family: var(--f-display); font-weight: 600; font-size: 20px; color: var(--muted); }
+.hint { font-size: 13px; color: var(--muted); }
+.ex { font-size: 16px; color: var(--ink); max-width: 30em; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
+.art.der { color: var(--der); } .art.die { color: var(--die); } .art.das { color: var(--das); }
+.art { font-weight: 600; }
+.catlabel { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 13px 10px; font-weight: 600; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.btn span { font-family: var(--f-ar); font-weight: 400; font-size: 13px; color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary span { color: var(--accent-ink); opacity: .85; }
+.btn.good { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.btn.good span { color: var(--ok); }
+.btn.wide { grid-column: 1 / -1; }
+.speak { border: 1px solid var(--line); background: var(--surface2); color: var(--muted); border-radius: 999px; padding: 6px 14px; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.speak svg { width: 16px; height: 16px; }
+
+/* Quiz */
+.opts { display: grid; gap: 10px; }
+.opt { text-align: start; border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 14px 16px; font-size: 17px; min-width: 0; overflow-wrap: anywhere; }
+.opt.ar { text-align: right; font-size: 20px; }
+.opt.ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.bad { border-color: var(--bad); background: var(--bad-soft); }
+.opt:disabled { cursor: default; color: var(--ink); }
+.score { font-family: var(--f-display); font-weight: 800; font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums; }
+.missed { width: 100%; text-align: left; display: grid; gap: 6px; font-size: 15px; }
+.missed div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+.missed .ar { text-align: right; }
+
+/* Wörterbuch */
+.search { width: 100%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 13px 16px; font: inherit; }
+.count { font-size: 13px; color: var(--muted); }
+.list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.list li + li { border-top: 1px solid var(--line); }
+.entry { width: 100%; border: 0; background: transparent; padding: 13px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; text-align: left; }
+.entry .de { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.entry .ar { color: var(--muted); text-align: right; min-width: 0; }
+.detail { padding: 0 16px 14px; font-size: 15px; }
+.detail .catlabel { display: block; margin-top: 6px; }
+.empty { text-align: center; color: var(--muted); padding: 28px 12px; }
+
+@media (max-width: 420px) {
+  .glyph { font-size: 60px; }
+  .big, .big.ar { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .meter-bar i { transition: none; } }
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="brand">Wortschatz<small>Deutsch · عربي</small></div>
+  </header>
+
+  <section class="banner" aria-label="Niveau B2">
+    <div class="banner-main">
+      <div class="glyph" aria-hidden="true">B2</div>
+      <div>
+        <h1>Niveau B2 · Selbstständige Sprachverwendung</h1>
+        <p>Mittelstufe nach dem Europäischen Referenzrahmen (GER).</p>
+        <p class="ar" lang="ar">مستوى B2 — متوسّط متقدّم</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>Wörter</span></div>
+      <div class="stat"><b id="s-known">0</b><span>gelernt</span></div>
+      <div class="stat"><b id="s-best">0</b><span>Quiz-Bestwert</span></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Bereiche">
+    <button class="tab" role="tab" data-tab="learn" aria-selected="true"><b>Lernen</b><span lang="ar" class="ar">تعلّم</span></button>
+    <button class="tab" role="tab" data-tab="quiz" aria-selected="false"><b>Quiz</b><span lang="ar" class="ar">اختبار</span></button>
+    <button class="tab" role="tab" data-tab="dict" aria-selected="false"><b>Wörterbuch</b><span lang="ar" class="ar">قاموس</span></button>
+  </nav>
+
+  <main id="view" class="view"></main>
+</div>
+
+<script>
+const CATS = {
+  job: "Arbeit & Bewerbung",
+  opinion: "Meinung & Gesellschaft",
+  link: "Verbindungswörter",
+  adj: "Adjektive",
+  daily: "Alltag & Behörden",
+  tech: "Umwelt & Technik",
+  learn: "Lernen & Sprache"
+};
+
+// [Deutsch, Arabisch, Beispielsatz, Kategorie]
+const W = [
+  ["die Bewerbung","طلب التوظيف","Ich schicke meine Bewerbung heute ab.","job"],
+  ["der Lebenslauf","السيرة الذاتية","Mein Lebenslauf ist auf dem neuesten Stand.","job"],
+  ["das Vorstellungsgespräch","مقابلة العمل","Morgen habe ich ein Vorstellungsgespräch.","job"],
+  ["die Lehrstelle","مكان تدريب مهني","Ich suche eine Lehrstelle als Programmierer.","job"],
+  ["die Stelle","الوظيفة","Die Stelle ist noch frei.","job"],
+  ["die Erfahrung","الخبرة","Sie hat viel Erfahrung im Verkauf.","job"],
+  ["die Voraussetzung","الشرط المسبق","Eine Voraussetzung ist der Schulabschluss.","job"],
+  ["die Anforderung","المتطلَّب","Die Anforderungen sind hoch.","job"],
+  ["der Arbeitgeber","صاحب العمل","Mein Arbeitgeber zahlt pünktlich.","job"],
+  ["der Arbeitnehmer","الموظف","Arbeitnehmer haben Anspruch auf Urlaub.","job"],
+  ["das Gehalt","الراتب","Das Gehalt wird am Monatsende überwiesen.","job"],
+  ["der Vertrag","العقد","Bitte unterschreiben Sie den Vertrag.","job"],
+  ["die Kündigung","إنهاء العقد (الفصل أو الاستقالة)","Er hat die Kündigung per Post erhalten.","job"],
+  ["die Besprechung","الاجتماع","Die Besprechung beginnt um neun Uhr.","job"],
+  ["der Kollege","الزميل","Mein Kollege hilft mir oft.","job"],
+  ["die Verantwortung","المسؤولية","Sie trägt viel Verantwortung.","job"],
+  ["die Weiterbildung","التطوير المهني","Die Firma bezahlt meine Weiterbildung.","job"],
+  ["das Praktikum","فترة تدريب عملي","Ich mache ein Praktikum in einer IT-Firma.","job"],
+  ["der Abschluss","الشهادة / إتمام الدراسة","Nach dem Abschluss suche ich Arbeit.","job"],
+  ["die Fachkraft","كادر متخصص","Die Firma sucht eine Fachkraft.","job"],
+  ["sich bewerben (um)","يتقدّم بطلب إلى وظيفة","Ich bewerbe mich um eine Lehrstelle.","job"],
+  ["einstellen","يوظّف","Die Firma stellt neue Mitarbeiter ein.","job"],
+  ["erledigen","ينجز","Ich muss noch ein paar Aufgaben erledigen.","job"],
+  ["verhandeln","يفاوض","Sie verhandeln über den Preis.","job"],
+  ["zuständig","مسؤول عن","Wer ist dafür zuständig?","job"],
+
+  ["die Meinung","الرأي","Meiner Meinung nach ist das richtig.","opinion"],
+  ["die Gesellschaft","المجتمع","Die Gesellschaft verändert sich schnell.","opinion"],
+  ["die Entscheidung","القرار","Die Entscheidung fiel mir schwer.","opinion"],
+  ["der Vorteil","الميزة","Ein Vorteil ist die kurze Fahrzeit.","opinion"],
+  ["der Nachteil","العيب","Der Nachteil ist der hohe Preis.","opinion"],
+  ["die Möglichkeit","الإمكانية","Es gibt mehrere Möglichkeiten.","opinion"],
+  ["die Schwierigkeit","الصعوبة","Er hat Schwierigkeiten mit der Grammatik.","opinion"],
+  ["das Ergebnis","النتيجة","Das Ergebnis hat uns überrascht.","opinion"],
+  ["die Ursache","السبب الجذري","Die Ursache des Problems ist unklar.","opinion"],
+  ["die Folge","العاقبة","Das hatte schlimme Folgen.","opinion"],
+  ["der Zusammenhang","العلاقة والترابط","Es gibt einen Zusammenhang zwischen beiden.","opinion"],
+  ["die Herausforderung","التحدّي","Die neue Aufgabe ist eine Herausforderung.","opinion"],
+  ["die Veränderung","التغيير","Die Veränderung war nötig.","opinion"],
+  ["die Beziehung","العلاقة","Eine gute Beziehung braucht Vertrauen.","opinion"],
+  ["das Verhalten","السلوك","Sein Verhalten war unhöflich.","opinion"],
+  ["der Einfluss","التأثير","Freunde haben großen Einfluss auf uns.","opinion"],
+  ["die Absicht","النية","Ich hatte nicht die Absicht, dich zu verletzen.","opinion"],
+  ["behaupten","يزعم / يدّعي","Er behauptet, nichts gewusst zu haben.","opinion"],
+  ["vermuten","يفترض / يظنّ","Ich vermute, dass er krank ist.","opinion"],
+  ["zustimmen","يوافق","Ich stimme dir völlig zu.","opinion"],
+  ["ablehnen","يرفض","Sie hat das Angebot abgelehnt.","opinion"],
+  ["bezweifeln","يشكّ في","Ich bezweifle, dass das stimmt.","opinion"],
+  ["betonen","يشدّد على","Der Lehrer betont die Wichtigkeit der Übung.","opinion"],
+  ["erwähnen","يذكر","Er hat das Problem nicht erwähnt.","opinion"],
+  ["vergleichen","يقارن","Man sollte die Preise vergleichen.","opinion"],
+  ["berücksichtigen","يأخذ بعين الاعتبار","Wir müssen alle Wünsche berücksichtigen.","opinion"],
+  ["empfehlen","ينصح بـ / يوصي بـ","Ich empfehle dir diesen Kurs.","opinion"],
+  ["unterscheiden","يميّز بين","Man muss beide Wörter unterscheiden.","opinion"],
+  ["vermeiden","يتجنّب","Versuche, Fehler zu vermeiden.","opinion"],
+  ["beeinflussen","يؤثّر على","Das Wetter beeinflusst meine Stimmung.","opinion"],
+
+  ["außerdem","بالإضافة إلى ذلك","Außerdem spreche ich Arabisch.","link"],
+  ["trotzdem","مع ذلك","Es regnet, trotzdem gehen wir spazieren.","link"],
+  ["deshalb","لهذا السبب","Ich bin müde, deshalb gehe ich früh schlafen.","link"],
+  ["allerdings","غير أنّ / لكن","Das Angebot ist gut, allerdings teuer.","link"],
+  ["dennoch","رغم ذلك","Er war krank, dennoch kam er zur Arbeit.","link"],
+  ["sowohl … als auch","كلٌّ من ... و ...","Sie spricht sowohl Deutsch als auch Englisch.","link"],
+  ["weder … noch","لا ... ولا ...","Er hat weder Zeit noch Geld.","link"],
+  ["entweder … oder","إمّا ... أو ...","Entweder kommst du mit, oder du bleibst hier.","link"],
+  ["zwar … aber","صحيح أنّ ... لكن ...","Es ist zwar teuer, aber gut.","link"],
+  ["obwohl","رغم أنّ","Obwohl es kalt ist, gehe ich raus.","link"],
+  ["während","بينما / أثناء","Während ich lerne, hört er Musik.","link"],
+  ["falls","في حال","Ruf mich an, falls du Hilfe brauchst.","link"],
+  ["damit","كي / حتى","Ich lerne viel, damit ich die Prüfung schaffe.","link"],
+  ["anstatt","بدلاً من","Anstatt zu fahren, gehe ich zu Fuß.","link"],
+  ["tatsächlich","فعلاً / في الواقع","Das ist tatsächlich passiert.","link"],
+  ["gleichzeitig","في الوقت نفسه","Er kocht und telefoniert gleichzeitig.","link"],
+  ["schließlich","في النهاية","Schließlich habe ich die Stelle bekommen.","link"],
+  ["insgesamt","إجمالاً","Insgesamt war der Kurs sehr gut.","link"],
+  ["beispielsweise","على سبيل المثال","Man kann beispielsweise Wörter üben.","link"],
+  ["jedoch","غير أنّ","Ich wollte kommen, jedoch hatte ich keine Zeit.","link"],
+  ["zumindest","على الأقل","Zumindest hast du es versucht.","link"],
+
+  ["wesentlich","أساسي / جوهري","Das ist ein wesentlicher Unterschied.","adj"],
+  ["deutlich","واضح","Bitte sprechen Sie deutlicher.","adj"],
+  ["gemeinsam","مشترك / معاً","Wir lösen das Problem gemeinsam.","adj"],
+  ["selbstständig","مستقل","Sie arbeitet selbstständig.","adj"],
+  ["zuverlässig","موثوق","Er ist ein zuverlässiger Kollege.","adj"],
+  ["vorsichtig","حذر","Fahr bitte vorsichtig.","adj"],
+  ["peinlich","محرج","Der Fehler war mir peinlich.","adj"],
+  ["anstrengend","مُجهِد","Der Tag war sehr anstrengend.","adj"],
+  ["geeignet","مناسب","Er ist für den Job gut geeignet.","adj"],
+  ["erforderlich","لازم / مطلوب","Ein Nachweis ist erforderlich.","adj"],
+  ["üblich","معتاد","Das ist hier so üblich.","adj"],
+  ["ausreichend","كافٍ","Das Geld ist ausreichend.","adj"],
+  ["notwendig","ضروري","Eine Pause ist notwendig.","adj"],
+  ["zufrieden","راضٍ","Ich bin mit dem Ergebnis zufrieden.","adj"],
+  ["enttäuscht","خائب الأمل","Sie war vom Film enttäuscht.","adj"],
+  ["neugierig","فضولي","Das Kind ist sehr neugierig.","adj"],
+  ["ehrgeizig","طموح","Er ist jung und ehrgeizig.","adj"],
+  ["gleichgültig","غير مبالٍ","Das Thema ist ihm völlig gleichgültig.","adj"],
+  ["bereit","مستعد","Bist du bereit für die Prüfung?","adj"],
+
+  ["die Miete","الإيجار","Die Miete ist diesen Monat gestiegen.","daily"],
+  ["die Nebenkosten","التكاليف الإضافية (الخدمات)","Die Nebenkosten sind nicht in der Miete enthalten.","daily"],
+  ["der Vermieter","المؤجِّر","Der Vermieter repariert die Heizung.","daily"],
+  ["der Termin","الموعد","Ich habe morgen einen Termin beim Arzt.","daily"],
+  ["die Beschwerde","الشكوى","Ich schreibe eine Beschwerde.","daily"],
+  ["die Reklamation","المطالبة بسبب عيب في منتج","Ich möchte eine Reklamation einreichen.","daily"],
+  ["der Kundendienst","خدمة العملاء","Der Kundendienst hat mir geholfen.","daily"],
+  ["die Rechnung","الفاتورة","Die Rechnung ist noch nicht bezahlt.","daily"],
+  ["die Versicherung","التأمين","Die Versicherung übernimmt die Kosten.","daily"],
+  ["die Behörde","الدائرة الحكومية","Die Behörde ist bis 15 Uhr geöffnet.","daily"],
+  ["der Antrag","الطلب الرسمي","Ich habe den Antrag gestellt.","daily"],
+  ["die Genehmigung","الموافقة / التصريح","Wir brauchen eine Genehmigung.","daily"],
+  ["die Frist","المهلة","Die Frist endet am Freitag.","daily"],
+  ["das Formular","الاستمارة","Bitte füllen Sie das Formular aus.","daily"],
+  ["die Gebühr","الرسوم","Die Gebühr beträgt zehn Euro.","daily"],
+  ["die Verspätung","التأخير","Der Zug hat Verspätung.","daily"],
+  ["die Störung","العطل / الاضطراب","Es gibt eine Störung im Netz.","daily"],
+  ["die Erholung","الاستراحة / الاستجمام","Nach der Arbeit brauche ich Erholung.","daily"],
+  ["die Belastung","الضغط / العبء","Die Belastung im Job ist hoch.","daily"],
+  ["ausfüllen","يملأ","Ich muss noch das Formular ausfüllen.","daily"],
+  ["beantragen","يتقدّم بطلب رسمي","Ich möchte Urlaub beantragen.","daily"],
+  ["vereinbaren","يتّفق على / يحدّد موعداً","Wir vereinbaren einen Termin.","daily"],
+  ["sich beschweren","يشتكي","Er beschwert sich über den Lärm.","daily"],
+  ["umziehen","ينتقل إلى مسكن جديد","Wir ziehen nächsten Monat um.","daily"],
+  ["sich kümmern (um)","يهتمّ بـ / يتولّى","Ich kümmere mich um die Unterlagen.","daily"],
+  ["sich entschuldigen","يعتذر","Ich möchte mich für die Verspätung entschuldigen.","daily"],
+  ["sich erinnern (an)","يتذكّر","Ich erinnere mich gut an den Tag.","daily"],
+  ["sich entscheiden","يقرّر","Ich habe mich für den Kurs entschieden.","daily"],
+  ["sich vorbereiten (auf)","يستعدّ لـ","Ich bereite mich auf die Prüfung vor.","daily"],
+  ["teilnehmen (an)","يشارك في","Ich nehme am Kurs teil.","daily"],
+  ["sich bedanken","يشكر","Ich bedanke mich für die Hilfe.","daily"],
+
+  ["die Umwelt","البيئة","Wir müssen die Umwelt schützen.","tech"],
+  ["der Klimawandel","تغيّر المناخ","Der Klimawandel betrifft alle.","tech"],
+  ["die Energie","الطاقة","Wir sparen Energie.","tech"],
+  ["der Müll","النفايات","Den Müll trennen wir in vier Tonnen.","tech"],
+  ["die Nachhaltigkeit","الاستدامة","Nachhaltigkeit wird immer wichtiger.","tech"],
+  ["die Technik","التقنية","Die Technik entwickelt sich schnell.","tech"],
+  ["die Erfindung","الاختراع","Das Telefon war eine große Erfindung.","tech"],
+  ["die Datei","الملف","Ich speichere die Datei auf dem Laptop.","tech"],
+  ["das Passwort","كلمة المرور","Ich habe mein Passwort vergessen.","tech"],
+  ["der Fortschritt","التقدّم","Du machst große Fortschritte.","tech"],
+  ["die Nachrichten","الأخبار","Ich lese jeden Morgen die Nachrichten.","tech"],
+  ["die Werbung","الإعلان","Die Werbung nervt mich.","tech"],
+  ["die Quelle","المصدر","Bitte geben Sie die Quelle an.","tech"],
+  ["die Verbindung","الاتصال","Die Verbindung ist sehr schlecht.","tech"],
+  ["herunterladen","يُنزِّل","Ich lade die App herunter.","tech"],
+  ["speichern","يحفظ","Vergiss nicht zu speichern.","tech"],
+  ["entwickeln","يطوّر","Er entwickelt eine neue App.","tech"],
+  ["nutzen","يستخدم / يستفيد من","Ich nutze jede Chance.","tech"],
+  ["verbrauchen","يستهلك","Das Auto verbraucht viel Benzin.","tech"],
+  ["schützen","يحمي","Ein Passwort schützt dein Konto.","tech"],
+
+  ["die Prüfung","الامتحان","Die Prüfung findet im Januar statt.","learn"],
+  ["der Wortschatz","المفردات","Mein Wortschatz wächst jeden Tag.","learn"],
+  ["die Aussprache","النطق","Die Aussprache ist für mich schwierig.","learn"],
+  ["der Ausdruck","التعبير","Dieser Ausdruck ist sehr höflich.","learn"],
+  ["die Zusammenfassung","الملخّص","Schreibe eine kurze Zusammenfassung.","learn"],
+  ["der Unterschied","الفرق","Was ist der Unterschied?","learn"],
+  ["die Aufgabe","المهمّة / التمرين","Die Aufgabe ist nicht schwer.","learn"],
+  ["die Wiederholung","التكرار / المراجعة","Wiederholung hilft beim Lernen.","learn"],
+  ["die Lösung","الحلّ","Wir suchen eine Lösung.","learn"],
+  ["der Fehler","الخطأ","Aus Fehlern lernt man.","learn"],
+  ["die Korrektur","التصحيح","Der Lehrer macht die Korrektur.","learn"],
+  ["wiederholen","يكرّر / يراجع","Ich wiederhole die Wörter jeden Abend.","learn"],
+  ["ausdrücken","يعبّر عن","Ich kann meine Meinung gut ausdrücken.","learn"],
+  ["zusammenfassen","يلخّص","Bitte fassen Sie den Text zusammen.","learn"],
+  ["beschreiben","يصف","Beschreibe das Bild bitte genau.","learn"],
+  ["begründen","يعلّل / يبرّر","Du musst deine Antwort begründen.","learn"]
+];
+const words = W.map((w, i) => ({ id: i, de: w[0], ar: w[1], ex: w[2], cat: w[3] }));
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let known = new Set(store.get("b2-known", []));
+let best = store.get("b2-best", 0);
+
+const view = document.getElementById("view");
+let tab = "learn";
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const deHtml = de => { const m = de.match(/^(der|die|das)\s+(.*)$/); return m ? `<span class="art ${m[1]}">${m[1]}</span> ${esc(m[2])}` : esc(de); };
+const sortKey = de => de.replace(/^(der|die|das|sich)\s+/, "").toLowerCase();
+const ICON_SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const canSpeak = "speechSynthesis" in window;
+function speak(t) {
+  try {
+    const u = new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g, "").replace("…", " "));
+    u.lang = "de-DE"; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function updateStats() {
+  document.getElementById("s-total").textContent = words.length;
+  document.getElementById("s-known").textContent = known.size;
+  document.getElementById("s-best").textContent = best + " / 10";
+}
+
+function chips(active) {
+  const all = [["all", "Alle"]].concat(Object.entries(CATS));
+  return `<div class="chips" role="group" aria-label="Kategorie">` +
+    all.map(([k, v]) => `<button class="chip" data-action="cat" data-v="${k}" aria-pressed="${active === k}">${esc(v)}</button>`).join("") +
+    `</div>`;
+}
+
+/* ---------- Lernen ---------- */
+const learn = { cat: "all", deck: [], flipped: false };
+function buildDeck() {
+  learn.deck = shuffle(words.filter(w => (learn.cat === "all" || w.cat === learn.cat) && !known.has(w.de)));
+  learn.flipped = false;
+}
+function renderLearn() {
+  const pool = words.filter(w => learn.cat === "all" || w.cat === learn.cat);
+  const done = pool.filter(w => known.has(w.de)).length;
+  let h = chips(learn.cat);
+  h += `<div class="meter"><div class="meter-bar"><i style="width:${Math.round(done / pool.length * 100)}%"></i></div><span>${done} / ${pool.length} gelernt</span></div>`;
+  const w = learn.deck[0];
+  if (!w) {
+    h += `<div class="card"><div class="big">Alles gelernt</div><div class="hint">Alle Wörter in dieser Auswahl sind abgehakt.</div><div class="big ar" lang="ar" style="font-size:24px">ما شاء الله، أنهيت هذه المجموعة</div></div>
+          <div class="row"><button class="btn wide" data-action="reset">Von vorn beginnen<span lang="ar" class="ar">ابدأ من جديد</span></button></div>`;
+  } else if (!learn.flipped) {
+    h += `<button class="card" data-action="flip" aria-label="Karte umdrehen">
+            <span class="catlabel">${esc(CATS[w.cat])}</span>
+            <span class="big">${deHtml(w.de)}</span>
+            <span class="hint">Tippen zum Umdrehen</span>
+          </button>`;
+  } else {
+    h += `<button class="card" data-action="flip" aria-label="Karte umdrehen">
+            <span class="catlabel">${esc(CATS[w.cat])}</span>
+            <span class="mid">${deHtml(w.de)}</span>
+            <span class="big ar" lang="ar">${esc(w.ar)}</span>
+            <span class="ex">${esc(w.ex)}</span>
+          </button>`;
+  }
+  if (w) {
+    if (canSpeak) h += `<div style="text-align:center"><button class="speak" data-action="speak">${ICON_SPEAK} Anhören</button></div>`;
+    h += `<div class="row">
+            <button class="btn" data-action="again">Nochmal<span lang="ar" class="ar">أعدها لاحقاً</span></button>
+            <button class="btn good" data-action="know">Kann ich<span lang="ar" class="ar">أعرفها</span></button>
+          </div>`;
+  }
+  view.innerHTML = h;
+}
+
+/* ---------- Quiz ---------- */
+const quiz = { dir: "de", phase: "start", list: [], i: 0, score: 0, picked: null, opts: [], missed: [] };
+function quizStart() {
+  quiz.list = shuffle(words).slice(0, 10);
+  quiz.i = 0; quiz.score = 0; quiz.missed = []; quiz.phase = "play";
+  quizPrepare();
+}
+function quizPrepare() {
+  const w = quiz.list[quiz.i];
+  const ans = x => quiz.dir === "de" ? x.ar : x.de;
+  const wrong = shuffle(words.filter(x => ans(x) !== ans(w))).slice(0, 3);
+  quiz.opts = shuffle([w].concat(wrong));
+  quiz.picked = null;
+}
+function renderQuiz() {
+  let h = "";
+  if (quiz.phase === "start") {
+    h = `<div class="card">
+           <div class="big">Quiz</div>
+           <div class="hint">10 Fragen · eine richtige Antwort aus vier</div>
+           <div class="chips" role="group" aria-label="Richtung" style="justify-content:center">
+             <button class="chip" data-action="qdir" data-v="de" aria-pressed="${quiz.dir === "de"}">Deutsch → Arabisch</button>
+             <button class="chip" data-action="qdir" data-v="ar" aria-pressed="${quiz.dir === "ar"}">Arabisch → Deutsch</button>
+           </div>
+           <div class="hint">Dein Bestwert: ${best} / 10</div>
+         </div>
+         <div class="row"><button class="btn primary wide" data-action="qstart">Quiz starten<span lang="ar" class="ar">ابدأ الاختبار</span></button></div>`;
+  } else if (quiz.phase === "play") {
+    const w = quiz.list[quiz.i];
+    const prompt = quiz.dir === "de" ? `<div class="big">${deHtml(w.de)}</div>` : `<div class="big ar" lang="ar">${esc(w.ar)}</div>`;
+    h = `<div class="meter"><div class="meter-bar"><i style="width:${Math.round(quiz.i / 10 * 100)}%"></i></div><span>Frage ${quiz.i + 1} / 10</span></div>
+         <div class="card" style="min-height:160px">${prompt}</div>
+         <div class="opts">` +
+      quiz.opts.map((o, n) => {
+        const txt = quiz.dir === "de" ? esc(o.ar) : deHtml(o.de);
+        let cls = "opt" + (quiz.dir === "de" ? " ar" : "");
+        if (quiz.picked !== null) {
+          if (o.id === w.id) cls += " ok";
+          else if (n === quiz.picked) cls += " bad";
+        }
+        return `<button class="${cls}" data-action="qpick" data-n="${n}" ${quiz.picked !== null ? "disabled" : ""} ${quiz.dir === "de" ? 'lang="ar"' : ""}>${txt}</button>`;
+      }).join("") + `</div>`;
+    if (quiz.picked !== null) {
+      h += `<div class="card" style="min-height:0;padding:16px"><div class="ex" style="border:0;margin:0;padding:0">${esc(w.ex)}</div></div>
+            <div class="row"><button class="btn primary wide" data-action="qnext">${quiz.i === 9 ? "Ergebnis ansehen" : "Weiter"}<span lang="ar" class="ar">${quiz.i === 9 ? "شاهد النتيجة" : "التالي"}</span></button></div>`;
+    }
+  } else {
+    const msg = quiz.score >= 9 ? "Sehr stark!" : quiz.score >= 7 ? "Gut gemacht." : quiz.score >= 5 ? "Solide, weiter üben." : "Noch Luft nach oben.";
+    h = `<div class="card">
+           <div class="score">${quiz.score}<span style="font-size:28px;color:var(--muted)"> / 10</span></div>
+           <div class="mid">${msg}</div>` +
+      (quiz.missed.length ? `<div class="missed"><span class="catlabel">Das solltest du wiederholen</span>` +
+        quiz.missed.map(w => `<div><span>${deHtml(w.de)}</span><span class="ar" lang="ar">${esc(w.ar)}</span></div>`).join("") + `</div>` : `<div class="hint">Alles richtig.</div>`) +
+      `</div>
+         <div class="row">
+           <button class="btn" data-action="qrestart">Nochmal<span lang="ar" class="ar">مرة أخرى</span></button>
+           <button class="btn primary" data-action="qhome">Einstellungen<span lang="ar" class="ar">الإعدادات</span></button>
+         </div>`;
+  }
+  view.innerHTML = h;
+}
+
+/* ---------- Wörterbuch ---------- */
+const dict = { cat: "all", q: "", open: new Set() };
+function renderDict() {
+  view.innerHTML = `<input id="q" class="search" type="search" placeholder="Suchen: Deutsch oder Arabisch" aria-label="Wörterbuch durchsuchen" value="${esc(dict.q)}" autocomplete="off">
+    <div id="dict-chips">${chips(dict.cat)}</div>
+    <div class="count" id="dict-count"></div>
+    <ul class="list" id="dict-list"></ul>`;
+  updateDict();
+}
+function updateDict() {
+  const q = dict.q.trim().toLowerCase();
+  const res = words
+    .filter(w => (dict.cat === "all" || w.cat === dict.cat) && (!q || w.de.toLowerCase().includes(q) || w.ar.includes(q)))
+    .sort((a, b) => sortKey(a.de).localeCompare(sortKey(b.de), "de"));
+  document.getElementById("dict-count").textContent = res.length + (res.length === 1 ? " Eintrag" : " Einträge");
+  const ul = document.getElementById("dict-list");
+  ul.innerHTML = res.length ? res.map(w => {
+    const open = dict.open.has(w.id);
+    return `<li><button class="entry" data-action="dopen" data-id="${w.id}" aria-expanded="${open}">
+              <span class="de">${deHtml(w.de)}</span><span class="ar" lang="ar">${esc(w.ar)}</span></button>
+            ${open ? `<div class="detail">${esc(w.ex)}<span class="catlabel">${esc(CATS[w.cat])}</span></div>` : ""}</li>`;
+  }).join("") : `<li class="empty">Nichts gefunden.</li>`;
+  document.getElementById("dict-chips").innerHTML = chips(dict.cat);
+}
+
+/* ---------- Steuerung ---------- */
+function render() {
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
+  if (tab === "learn") renderLearn();
+  else if (tab === "quiz") renderQuiz();
+  else renderDict();
+  updateStats();
+}
+
+document.querySelector(".tabs").addEventListener("click", e => {
+  const t = e.target.closest(".tab");
+  if (!t) return;
+  tab = t.dataset.tab;
+  render();
+});
+
+view.addEventListener("input", e => {
+  if (e.target.id === "q") { dict.q = e.target.value; updateDict(); }
+});
+
+view.addEventListener("click", e => {
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const a = el.dataset.action;
+  if (a === "cat") {
+    if (tab === "learn") { learn.cat = el.dataset.v; buildDeck(); renderLearn(); }
+    else { dict.cat = el.dataset.v; updateDict(); }
+  } else if (a === "flip") { learn.flipped = !learn.flipped; renderLearn(); }
+  else if (a === "speak") { if (learn.deck[0]) speak(learn.deck[0].de); }
+  else if (a === "again") { learn.deck.push(learn.deck.shift()); learn.flipped = false; renderLearn(); }
+  else if (a === "know") {
+    const w = learn.deck.shift();
+    if (w) { known.add(w.de); store.set("b2-known", Array.from(known)); }
+    learn.flipped = false; renderLearn(); updateStats();
+  } else if (a === "reset") {
+    words.filter(w => learn.cat === "all" || w.cat === learn.cat).forEach(w => known.delete(w.de));
+    store.set("b2-known", Array.from(known));
+    buildDeck(); renderLearn(); updateStats();
+  } else if (a === "qdir") { quiz.dir = el.dataset.v; renderQuiz(); }
+  else if (a === "qstart" || a === "qrestart") { quizStart(); renderQuiz(); }
+  else if (a === "qhome") { quiz.phase = "start"; renderQuiz(); }
+  else if (a === "qpick") {
+    if (quiz.picked !== null) return;
+    const n = Number(el.dataset.n);
+    quiz.picked = n;
+    const w = quiz.list[quiz.i];
+    if (quiz.opts[n].id === w.id) quiz.score++; else quiz.missed.push(w);
+    renderQuiz();
+  } else if (a === "qnext") {
+    if (quiz.i === 9) {
+      quiz.phase = "end";
+      if (quiz.score > best) { best = quiz.score; store.set("b2-best", best); }
+      updateStats();
+    } else { quiz.i++; quizPrepare(); }
+    renderQuiz();
+  } else if (a === "dopen") {
+    const id = Number(el.dataset.id);
+    if (dict.open.has(id)) dict.open.delete(id); else dict.open.add(id);
+    updateDict();
+  }
+});
+
+buildDeck();
+render();
+</script>
+
+</body></html>
